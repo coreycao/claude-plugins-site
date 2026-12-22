@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Plugins — the official marketplace, indexed</title>
+  <meta name="description" content="A searchable field guide to the 316 plugins in the official claude-plugins-official marketplace for Claude Code.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <p class="wordmark mono" id="wordmark" aria-hidden="true"></p>
+    <h1 class="headline">A field guide to the official<br>
+      <span class="headline-market">Claude Code plugin marketplace.</span></h1>
+    <p class="lede">Search the whole collection, inspect each entry, and copy the
+      exact command to install it. No account, no tracking — just the index.</p>
+  </header>
+
+  <div class="searchbar-stick">
+    <div class="searchbar">
+      <span class="prompt mono" aria-hidden="true">❯</span>
+      <input id="search" class="search-input mono" type="search"
+             placeholder="Search the collection — try “lsp”, “security”, “git”…"
+             aria-label="Search plugins" autocomplete="off" spellcheck="false">
+      <p id="result-count" class="result-count mono" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <nav class="controls" aria-label="Filters">
+    <div class="chips" id="chips"></div>
+    <div class="controls-right">
+      <label class="toggle">
+        <input type="checkbox" id="anthropic-only">
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span class="toggle-label">Anthropic’s own</span>
+      </label>
+      <label class="sortwrap">
+        <span class="sort-label">Sort</span>
+        <select id="sort" class="mono">
+          <option value="taxonomy">Taxonomy</option>
+          <option value="az">A – Z</option>
+          <option value="marketplace">Marketplace order</option>
+        </select>
+      </label>
+    </div>
+  </nav>
+
+  <main id="list" class="list"></main>
+
+  <footer class="site-foot">
+    <p>Snapshot of <a href="https://github.com/anthropics/claude-plugins-official" rel="noopener">anthropics/claude-plugins-official</a>,
+      <span id="generated" class="mono"></span>.
+      Install with <code class="mono">/plugin install &lt;name&gt;@claude-plugins-official</code> inside Claude Code.</p>
+    <p class="foot-note">Third-party plugins are not reviewed by Anthropic — read the source before installing anything you don’t trust.</p>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

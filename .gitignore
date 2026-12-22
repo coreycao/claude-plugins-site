@@ -1,0 +1,7 @@
+# One-off artifacts
+.scratch/
+.playwright-mcp/
+shot-*.png
+
+# Upstream snapshot fetched during refresh
+marketplace.json

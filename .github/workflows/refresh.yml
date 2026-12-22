@@ -1,0 +1,40 @@
+name: Refresh plugin data
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch upstream marketplace.json
+        run: |
+          curl -fsSL \
+            https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.claude-plugin/marketplace.json \
+            -o marketplace.json
+
+      - name: Regenerate data.js
+        run: python3 build_data.py marketplace.json data.js
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          if git diff --cached --quiet; then
+            echo "No upstream changes — nothing to commit."
+          else
+            git commit -m "Refresh plugin data from upstream marketplace"
+            git push
+          fi
