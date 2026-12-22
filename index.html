@@ -8,17 +8,30 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    /* Set html[lang] before first paint so font stacks apply immediately. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('cc-plugins-lang');
+        var lang = saved === 'zh' || saved === 'en' ? saved
+          : (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
   <header class="masthead">
+    <div class="lang-switch mono" role="group" aria-label="Language / 语言">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
     <p class="wordmark mono" id="wordmark" aria-hidden="true"></p>
-    <h1 class="headline">A field guide to the official<br>
-      <span class="headline-market">Claude Code plugin marketplace.</span></h1>
-    <p class="lede">Search the whole collection, inspect each entry, and copy the
-      exact command to install it. No account, no tracking — just the index.</p>
+    <h1 class="headline" data-i18n="headline"></h1>
+    <p class="lede" data-i18n="lede"></p>
   </header>
 
   <div class="searchbar-stick">
@@ -37,10 +50,10 @@
       <label class="toggle">
         <input type="checkbox" id="anthropic-only">
         <span class="toggle-track" aria-hidden="true"></span>
-        <span class="toggle-label">Anthropic’s own</span>
+        <span class="toggle-label" data-i18n="anthToggle"></span>
       </label>
       <label class="sortwrap">
-        <span class="sort-label">Sort</span>
+        <span class="sort-label" data-i18n="sortLabel"></span>
         <select id="sort" class="mono">
           <option value="taxonomy">Taxonomy</option>
           <option value="az">A – Z</option>
@@ -53,10 +66,8 @@
   <main id="list" class="list"></main>
 
   <footer class="site-foot">
-    <p>Snapshot of <a href="https://github.com/anthropics/claude-plugins-official" rel="noopener">anthropics/claude-plugins-official</a>,
-      <span id="generated" class="mono"></span>.
-      Install with <code class="mono">/plugin install &lt;name&gt;@claude-plugins-official</code> inside Claude Code.</p>
-    <p class="foot-note">Third-party plugins are not reviewed by Anthropic — read the source before installing anything you don’t trust.</p>
+    <p data-i18n-fn="footMain"></p>
+    <p class="foot-note" data-i18n="footNote"></p>
   </footer>
 
   <script src="./data.js"></script>

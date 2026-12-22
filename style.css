@@ -31,9 +31,9 @@
   --cat-location: #5C4033;
   --cat-migration: #464F5C;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "IBM Plex Sans", -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Fraunces", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-body: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
 
   --maxw: 60rem;
   color-scheme: light;
@@ -68,10 +68,38 @@ a:hover { color: var(--accent-ink); }
 /* ——— masthead ——— */
 
 .masthead {
+  position: relative;
   max-width: var(--maxw);
   margin-inline: auto;
   padding: clamp(2rem, 6vh, 3.5rem) clamp(1rem, 4vw, 2rem) 0;
 }
+
+/* ——— language switch ——— */
+
+.lang-switch {
+  position: absolute;
+  top: clamp(2rem, 6vh, 3.5rem);
+  right: clamp(1rem, 4vw, 2rem);
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.42rem 0.8rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+}
+.lang-btn + .lang-btn { border-left: 1px solid var(--line-strong); }
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active { background: var(--ink); color: var(--paper); }
 
 .wordmark {
   font-size: 0.9rem;
@@ -507,3 +535,9 @@ mark.copy-flash {
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* ——— Chinese typography adjustments ——— */
+
+html[lang="zh-CN"] .headline { letter-spacing: 0.02em; line-height: 1.22; }
+html[lang="zh-CN"] .headline-market,
+html[lang="zh-CN"] .group-head .gname { font-style: normal; }

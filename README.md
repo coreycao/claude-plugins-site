@@ -14,6 +14,7 @@ the official plugin marketplace for Claude Code.
 - Every entry expands to the exact install command
   (`/plugin install <name>@claude-plugins-official`) with a copy button
 - Shareable URL state — filters and query live in the hash
+- English / 中文 interface toggle (preference remembered, browser language auto-detected)
 - Keyboard: `/` focuses search, `Esc` clears it
 
 ## How it's built
